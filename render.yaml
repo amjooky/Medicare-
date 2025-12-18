@@ -1,14 +1,14 @@
 services:
   - type: web
     name: voicecare-backend
-    env: docker
+    runtime: python
     plan: free
     rootDir: backend
-    dockerfilePath: ./Dockerfile
-    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: DATABASE_URL
-        fromGroup: voicecare-db-settings
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: ENVIRONMENT
