@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     port: int = 8000
     
     # Database
-    database_url: str = "mysql+pymysql://voicecare:voicecare123@51.91.249.6:3306/voicecare_db"
+    database_url: str = "mysql+pymysql://user:password@localhost:3306/voicecare_db"
     database_pool_size: int = 20
     database_max_overflow: int = 40
     

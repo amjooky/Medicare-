@@ -31,6 +31,9 @@ env/
 .env.local
 .env.*.local
 
+# Firebase credentials (contains secrets)
+firebase-credentials.json
+
 # IDEs
 .vscode/
 .idea/
