@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: voicecare-backend
+    env: docker
+    plan: free
+    rootDir: backend
+    branch: main
+    envVars:
+      - key: DATABASE_URL
+        fromGroup: voicecare-db-settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        value: "*"
